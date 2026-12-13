@@ -1,11 +1,4 @@
 ---
-import Badge from "@/components/ui/badge.astro";
-import Card from "@/components/ui/card.astro";
-import CardHeader from "@/components/ui/card-header.astro";
-import CardTitle from "@/components/ui/card-title.astro";
-import CardDescription from "@/components/ui/card-description.astro";
-import CardContent from "@/components/ui/card-content.astro";
-import Section from "@/components/ui/section.astro";
 import type { Resume } from "@/data/resume-data";
 
 interface Props {
@@ -15,60 +8,17 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<Section className="scroll-mb-16">
-  <h2 class="text-xl text-blue-900 font-bold" id="side-projects">
-    Open source
-  </h2>
-  <div
-    class="flex flex-wrap gap-3 print:gap-2"
-    role="feed"
-    aria-labelledby="side-projects"
-  >
-    {
-      projects.map((project) => (
-        <article class="h-full print:break-inside-avoid">
-          <Card className="flex h-full flex-col overflow-hidden border p-3">
-            <CardHeader>
-              <div class="space-y-1">
-                <CardTitle className="text-base">
-                  <a
-                    href={project.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:underline"
-                  >
-                    {project.title}
-                  </a>
-                </CardTitle>
-                <CardDescription
-                  className="text-pretty text-sm leading-5 print:leading-[18px]"
-                >
-                  {project.description}
-                </CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="mt-auto flex">
-              {project.techStack.length > 0 && (
-                <ul
-                  class="mt-2 flex list-none flex-wrap gap-1 p-0"
-                  aria-label="Technologies used"
-                >
-                  {project.techStack.map((tag) => (
-                    <li>
-                      <Badge
-                        className="px-1 py-0 text-[10px] print:px-1 print:py-0.5 print:leading-tight"
-                        variant="secondary"
-                      >
-                        {tag}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </CardContent>
-          </Card>
-        </article>
-      ))
-    }
-  </div>
-</Section>
+{projects.map((project) => (
+  <article class="entry-grid gap-y-2">
+    <p class="font-medium">GitHub</p>
+    <div>
+      <h3 class="entry-heading">
+        <a href={project.link.href} class="tap-link underline decoration-1">
+          {project.title}<span aria-hidden="true" class="ms-1 inline-block align-top font-sans text-base text-accent">↗</span>
+        </a>
+      </h3>
+      <p class="mt-2 text-body">{project.description}</p>
+      <p class="mt-2 text-sm text-muted">{project.techStack.join(" · ")}</p>
+    </div>
+  </article>
+))}

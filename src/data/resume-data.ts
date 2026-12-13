@@ -78,9 +78,21 @@ export const cv = {
     },
   ],
   projectsAndData: [
-    "Learned how finance teams use Microsoft Dynamics 365 Business Central through regular informal discussions with a CFO implementing it.",
-    "Trained a machine learning model in Python to classify my own bank transactions. I have also used Power BI and attended dbt’s Coalesce conference in London in 2023.",
-    "Automated the creation and publishing of social media posts for Gisk ahead of the 2026 World Cup.",
+    {
+      title: "Financial systems",
+      description:
+        "Learned how finance teams use Microsoft Dynamics 365 Business Central through regular informal discussions with a CFO implementing it.",
+    },
+    {
+      title: "Data analysis",
+      description:
+        "Trained a machine learning model in Python to classify my own bank transactions. I have also used Power BI and attended dbt’s Coalesce conference in London in 2023.",
+    },
+    {
+      title: "Digital marketing",
+      description:
+        "Automated the creation and publishing of social media posts for Gisk ahead of the 2026 World Cup.",
+    },
   ],
   education: {
     school: "Reykjavík University",

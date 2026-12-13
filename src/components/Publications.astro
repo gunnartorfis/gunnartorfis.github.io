@@ -1,11 +1,4 @@
 ---
-import Card from "@/components/ui/card.astro";
-import CardHeader from "@/components/ui/card-header.astro";
-import CardContent from "@/components/ui/card-content.astro";
-import CardTitle from "@/components/ui/card-title.astro";
-import CardDescription from "@/components/ui/card-description.astro";
-import Section from "@/components/ui/section.astro";
-import Badge from "@/components/ui/badge.astro";
 import type { Resume } from "@/data/resume-data";
 
 interface Props {
@@ -15,48 +8,16 @@ interface Props {
 const { publications } = Astro.props;
 ---
 
-<Section>
-  <h2 class="text-xl text-blue-900 font-bold" id="publications">
-    Publications
-  </h2>
-  <div
-    class="space-y-4 print:space-y-2"
-    role="feed"
-    aria-labelledby="publications"
-  >
-    {
-      publications.map((item) => (
-        <article class="print:break-inside-avoid" role="article">
-          <Card className="py-1 print:py-0">
-            <CardHeader>
-              <div class="flex flex-col items-start gap-2 sm:flex-row sm:justify-between">
-                <CardTitle className="text-lg leading-snug">
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="hover:underline"
-                    lang="en"
-                  >
-                    {item.title}
-                  </a>
-                </CardTitle>
-                <Badge
-                  variant="secondary"
-                  className="text-nowrap print:text-[10px]"
-                >
-                  {item.publisher}
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="mt-2 font-sans">
-              <CardDescription className="print:text-xs print:leading-[18px]">
-                {item.description}
-              </CardDescription>
-            </CardContent>
-          </Card>
-        </article>
-      ))
-    }
-  </div>
-</Section>
+{publications.map((item) => (
+  <article class="entry-grid gap-y-2">
+    <p class="font-medium">{item.publisher}</p>
+    <div>
+      <h3 class="entry-heading">
+        <a href={item.link} class="tap-link underline decoration-1">
+          {item.title}<span aria-hidden="true" class="ms-1 inline-block align-top font-sans text-base text-accent">↗</span>
+        </a>
+      </h3>
+      <p class="mt-2 text-body">{item.description}</p>
+    </div>
+  </article>
+))}

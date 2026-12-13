@@ -1,12 +1,10 @@
 ---
-import Avatar from "@/components/ui/avatar.astro";
-import AvatarImage from "@/components/ui/avatar-image.astro";
+import { Image } from "astro:assets";
+import Landscape from "@/components/Landscape.astro";
+import Summary from "@/components/Summary.astro";
 import MailIcon from "@/components/icons/MailIcon.astro";
 import PhoneIcon from "@/components/icons/PhoneIcon.astro";
-import GitHubIcon from "@/components/icons/GitHubIcon.astro";
-import LinkedInIcon from "@/components/icons/LinkedInIcon.astro";
-import XIcon from "@/components/icons/XIcon.astro";
-import { contact } from "@/data/resume-data";
+import { contact, cv } from "@/data/resume-data";
 import profileImage from "../images/gt-profile.webp";
 
 interface Props {
@@ -17,53 +15,72 @@ const { about } = Astro.props;
 const website = new URL("/", Astro.site);
 const phone = "tel:" + contact.tel.replaceAll(" ", "");
 const email = "mailto:" + contact.email;
-const links = [
-  { name: "Email", url: email, icon: MailIcon },
-  { name: "Phone", url: phone, icon: PhoneIcon },
-  { name: "LinkedIn", url: contact.linkedIn, icon: LinkedInIcon },
-  { name: "GitHub", url: contact.github, icon: GitHubIcon },
-  { name: "X", url: contact.x, icon: XIcon },
+const profiles = [
+  { name: "LinkedIn", url: contact.linkedIn },
+  { name: "GitHub", url: contact.github },
+  { name: "X", url: contact.x },
 ];
 ---
 
-<header>
-  <div class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 print:gap-y-1">
-    <div class="space-y-1.5">
-      <h1 class="text-balance text-3xl font-bold tracking-tight sm:text-4xl print:text-[22pt]">
-        {contact.name}
-      </h1>
-      <p class="text-blue-900 text-pretty print:text-[11pt]">{about}</p>
-      <a
-        class="text-sm text-slate-600 hover:underline print:text-[10pt]"
-        href={contact.locationLink}
-      >
-        Kópavogur, Iceland
-      </a>
-    </div>
-    <Avatar className="size-20 self-start sm:row-span-2 sm:size-32 print:row-span-2 print:size-[26mm]">
-      <AvatarImage src={profileImage} alt="" />
-    </Avatar>
-
-    <ul class="col-span-full flex gap-x-3 sm:col-span-1 print:hidden" aria-label="Contact">
-      {links.map(({ name, url, icon: Icon }) => (
-        <li>
-          <a
-            href={url}
-            aria-label={name}
-            title={name}
-            class="inline-flex size-11 items-center justify-center rounded-lg border border-slate-200 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-slate-800"
-          >
-            <Icon class="size-5" aria-hidden="true" />
-          </a>
-        </li>
-      ))}
-    </ul>
-
-    <address class="hidden print:flex print:flex-wrap print:gap-x-4 print:text-[10pt] not-italic underline underline-offset-2">
-      <a href={email}>{contact.email}</a>
-      <a href={phone}>{contact.tel}</a>
-      <a href={contact.linkedIn}>LinkedIn</a>
-      <a href={website.href}>{website.hostname}</a>
-    </address>
+<header class="@container grid grid-cols-[1fr_24%] items-center gap-x-[5%] md:grid-cols-[1fr_25%] print:grid-cols-[1fr_auto] print:gap-x-4 print:gap-y-1">
+  <div class="col-span-full mb-9 flex items-center justify-between gap-2 border-b border-rule pb-4 md:mb-13 md:pb-5 print:contents">
+    <a
+      class="inline-flex min-h-11 items-center gap-2 text-[0.8125rem] print:min-h-0 text-body hover:text-accent sm:gap-4 sm:text-sm print:col-start-1 print:row-start-3 print:text-[10pt]"
+      href={contact.locationLink}
+    >
+      <Landscape />
+      Kópavogur, Iceland
+    </a>
+    <button
+      id="print-cv"
+      type="button"
+      class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-rule px-2.5 sm:gap-2 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper active:bg-body active:text-paper sm:px-4 print:hidden"
+    >
+      <svg class="hidden min-[22rem]:block" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM18 11h.1" />
+      </svg>
+      Print CV
+    </button>
   </div>
+
+  <h1 class="text-balance font-display text-[clamp(1.75rem,11.3cqw,4rem)] leading-[1.06] font-medium tracking-[-0.024em] [word-spacing:0.045em] text-ink md:text-[6.1cqw] print:text-[24pt] print:font-semibold">
+    {contact.name}
+  </h1>
+  <Image
+    src={profileImage}
+    alt=""
+    loading="eager"
+    class="col-start-2 row-start-2 w-full rounded-xl md:row-span-3 md:row-start-2 md:rounded-2xl lg:row-span-4 print:row-span-4 print:row-start-1 print:size-[26mm] print:self-start"
+  />
+  <p class="col-span-full mt-3 text-lg leading-snug font-medium tracking-[-0.015em] text-balance text-accent md:col-span-1 md:mt-1 lg:text-xl print:col-span-1 print:mt-0 print:text-[11pt] print:font-normal print:tracking-normal">
+    {about}
+  </p>
+
+  <Summary summary={cv.summary} />
+
+  <address class="col-span-full mt-4 flex flex-wrap items-center gap-x-3 sm:gap-x-4 lg:gap-x-6 text-sm font-medium text-ink not-italic underline-offset-4 [&_a:hover]:underline lg:col-span-1 print:col-span-1 print:mt-0 print:gap-x-4 print:text-[10pt] print:font-normal print:underline">
+    <a href={email} class="inline-flex min-h-11 items-center gap-2 print:min-h-0">
+      <MailIcon class="size-4 text-accent print:hidden" aria-hidden="true" />
+      {contact.email}
+    </a>
+    <a href={phone} class="inline-flex min-h-11 items-center gap-2 whitespace-nowrap print:min-h-0">
+      <PhoneIcon class="size-4 text-accent print:hidden" aria-hidden="true" />
+      {contact.tel}
+    </a>
+    <div class="flex gap-5 print:contents">
+      {profiles.map(({ name, url }) => (
+        <a href={url} class:list={["inline-flex min-h-11 min-w-11 items-center gap-1 print:min-h-0 print:min-w-0", { "print:hidden": name !== "LinkedIn" }]}>
+          {name}
+          <svg class="size-3.5 text-accent print:hidden" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 13 13 3M4 3h9v9" />
+          </svg>
+        </a>
+      ))}
+    </div>
+    <a class="hidden print:inline" href={website.href}>{website.hostname}</a>
+  </address>
 </header>
+
+<script>
+  document.querySelector("#print-cv")?.addEventListener("click", () => window.print());
+</script>

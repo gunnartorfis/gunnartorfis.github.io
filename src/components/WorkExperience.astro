@@ -1,5 +1,4 @@
 ---
-import Section from "@/components/ui/section.astro";
 import type { Resume } from "@/data/resume-data";
 
 interface Props {
@@ -10,42 +9,54 @@ interface Props {
 const { work, earlierWork } = Astro.props;
 ---
 
-<Section>
-  <h2 class="text-xl text-blue-900 font-bold" id="work-experience">
+<section aria-labelledby="work-experience" class="print:space-y-2 print:leading-[1.32]">
+  <h2 class="section-title print:text-lg print:leading-5 print:font-bold" id="work-experience">
     Experience
   </h2>
   {
     work.map((item) => (
-      <article class="space-y-2 print:space-y-1 print:break-inside-avoid">
-        <div class="flex flex-wrap justify-between gap-x-4 items-baseline">
-          <h3 class="text-lg font-semibold print:text-base">
-            <a class="hover:underline" href={item.link}>{item.company}</a>
-            <span class="font-normal text-sm print:text-[10.5pt]"> · {item.title}</span>
-          </h3>
-          {item.period && (
-            <p class="text-sm text-slate-600 tabular-nums print:text-[9.5pt]">{item.period}</p>
+      <article class="entry-grid mt-8 border-t border-rule pt-8 first-of-type:mt-0 first-of-type:border-0 first-of-type:pt-0 print:mt-0 print:border-0 print:pt-0 print:space-y-1 print:break-inside-avoid">
+        <div class="print:space-y-1">
+          <div class="print:flex print:flex-wrap print:items-baseline print:justify-between print:gap-x-4">
+            <h3 class="font-medium text-ink print:text-base print:font-semibold">
+              <a class="entry-heading tap-link hover:underline print:font-sans print:text-base print:tracking-normal" href={item.link}>
+                {item.company}
+              </a>
+              <span class="mt-1 block print:mt-0 print:inline print:text-[10.5pt] print:font-normal">
+                <span class="hidden print:inline"> · </span>{item.title}
+              </span>
+            </h3>
+            {item.period && (
+              <p class="mt-1 text-sm text-muted tabular-nums print:mt-0 print:text-[9.5pt]">{item.period}</p>
+            )}
+          </div>
+          {item.roles && (
+            <dl class="mt-4 space-y-3 text-sm print:mt-1 print:space-y-0 print:text-[10.5pt]">
+              {item.roles.map((role) => (
+                <div class="flex flex-wrap items-baseline gap-x-3 max-[23rem]:block md:block print:flex print:justify-between print:gap-x-4">
+                  <dt class="font-medium text-ink">{role.title}</dt>
+                  <dd class="text-muted tabular-nums print:text-[9.5pt]">{role.period}</dd>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
-        {item.roles && (
-          <dl class="space-y-1 text-sm print:space-y-0 print:text-[10.5pt]">
-            {item.roles.map((role) => (
-              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                <dt class="font-medium">{role.title}</dt>
-                <dd class="text-slate-600 tabular-nums print:text-[9.5pt]">{role.period}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <ul class="list-disc pl-5 space-y-2 marker:text-blue-900 print:space-y-0.5">
+        <ul class="entry-list text-pretty print:list-disc print:space-y-0.5 print:ps-5 print:marker:text-accent">
           {item.highlights.map((highlight) => <li>{highlight}</li>)}
         </ul>
       </article>
     ))
   }
-  <div class="print:hidden space-y-2">
-    <h3 class="font-semibold text-lg">Earlier roles</h3>
-    {earlierWork.map((item) => (
-      <p><a class="hover:underline" href={item.link}>{item.company}</a> · {item.title} ({item.period})</p>
-    ))}
+  <div class="entry-grid mt-8 border-t border-rule pt-8 print:hidden">
+    <h3 class="entry-heading">Earlier roles</h3>
+    <ul class="space-y-4">
+      {earlierWork.map((item) => (
+        <li class="grid grid-cols-[1fr_auto] items-baseline gap-x-3">
+          <a class="tap-link w-fit font-medium text-ink hover:underline" href={item.link}>{item.company}</a>
+          <span class="text-sm text-muted tabular-nums">{item.period}</span>
+          <span class="col-span-full">{item.title}</span>
+        </li>
+      ))}
+    </ul>
   </div>
-</Section>
+</section>

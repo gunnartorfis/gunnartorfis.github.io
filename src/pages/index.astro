@@ -5,36 +5,52 @@ import Testimonials from "@/components/Testimonials.astro";
 import Publications from "@/components/Publications.astro";
 import Projects from "@/components/Projects.astro";
 import Education from "@/components/Education.astro";
-import Summary from "@/components/Summary.astro";
-import Section from "@/components/ui/section.astro";
 import Header from "@/components/Header.astro";
 import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout title={`${contact.name} | CV`} description={cv.about}>
   <main
-    class="mx-auto max-w-3xl space-y-9 px-5 pt-5 pb-16 text-pretty text-slate-900 sm:px-10 sm:pt-9 print:max-w-none print:space-y-3 print:p-0 print:text-[10.5pt] print:leading-[1.36]"
+    class="focus:outline-none mx-auto max-w-[69.5rem] space-y-12 px-5 pt-6 pb-10 sm:px-10 sm:pt-9 md:space-y-14 lg:px-14 print:max-w-none print:space-y-3 print:p-0 print:text-[10.5pt] print:leading-[1.36]"
     id="main-content"
+    tabindex="-1"
   >
     <Header about={cv.about} />
-    <Summary summary={cv.summary} />
     <WorkExperience work={cv.work} earlierWork={cv.earlierWork} />
 
-    <Section>
-      <h2 class="text-xl text-blue-900 font-bold">
+    <section class="print:space-y-2 print:leading-[1.32]">
+      <h2 class="section-title print:text-lg print:font-bold print:leading-5">
         Other projects and experience
       </h2>
-      <ul class="list-disc pl-5 space-y-2 marker:text-blue-900 print:space-y-1">
-        {cv.projectsAndData.map((project) => <li>{project}</li>)}
+      <ul class="space-y-6 print:list-disc print:space-y-1 print:ps-5 print:marker:text-accent">
+        {cv.projectsAndData.map((project) => (
+          <li class="entry-grid gap-y-1">
+            <h3 class="font-medium print:hidden">{project.title}</h3>
+            <p class="text-body print:text-inherit">{project.description}</p>
+          </li>
+        ))}
       </ul>
-    </Section>
+    </section>
 
     <Education education={cv.education} />
 
-    <div class="space-y-9 print:hidden">
-      <Publications publications={cv.publications} />
-      <Projects projects={cv.projects} />
-      <Testimonials testimonials={cv.testimonials} />
-    </div>
+    <section class="print:hidden">
+      <h2 class="section-title">Writing and open source</h2>
+      <div class="space-y-8">
+        <Publications publications={cv.publications} />
+        <Projects projects={cv.projects} />
+      </div>
+    </section>
+    <Testimonials testimonials={cv.testimonials} />
+
+    <footer class="flex flex-wrap items-center justify-between gap-x-4 border-t border-rule pt-4 text-sm print:hidden">
+      <a class="inline-flex min-h-11 items-center underline" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a class="inline-flex min-h-11 items-center gap-2" href="#main-content">
+        Back to top
+        <svg class="size-4" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 14V2m-5 5 5-5 5 5" />
+        </svg>
+      </a>
+    </footer>
   </main>
 </Layout>
