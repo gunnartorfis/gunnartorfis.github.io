@@ -124,7 +124,8 @@
 
 @media print {
   @page {
-    margin: 0.5in;
+    size: A4;
+    margin: 13mm 14mm;
   }
 
   h2,

@@ -6,17 +6,17 @@ import CardTitle from "@/components/ui/card-title.astro";
 import CardDescription from "@/components/ui/card-description.astro";
 import Section from "@/components/ui/section.astro";
 import Badge from "@/components/ui/badge.astro";
-import { RESUME_DATA } from "@/data/resume-data";
+import type { Resume } from "@/data/resume-data";
 
 interface Props {
-  publications: (typeof RESUME_DATA)["publications"];
+  publications: Resume["publications"];
 }
 
 const { publications } = Astro.props;
 ---
 
 <Section>
-  <h2 class="text-2xl text-blue-900 font-bold" id="publications">
+  <h2 class="text-xl text-blue-900 font-bold" id="publications">
     Publications
   </h2>
   <div
@@ -29,14 +29,14 @@ const { publications } = Astro.props;
         <article class="print:break-inside-avoid" role="article">
           <Card className="py-1 print:py-0">
             <CardHeader>
-              <div class="flex items-center justify-between gap-x-2">
-                <CardTitle className="print:text-base print:leading-5">
+              <div class="flex flex-col items-start gap-2 sm:flex-row sm:justify-between">
+                <CardTitle className="text-lg leading-snug">
                   <a
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="hover:underline"
-                    aria-label={`Read ${item.title}`}
+                    lang="en"
                   >
                     {item.title}
                   </a>
@@ -49,7 +49,7 @@ const { publications } = Astro.props;
                 </Badge>
               </div>
             </CardHeader>
-            <CardContent className="mt-2">
+            <CardContent className="mt-2 font-sans">
               <CardDescription className="print:text-xs print:leading-[18px]">
                 {item.description}
               </CardDescription>

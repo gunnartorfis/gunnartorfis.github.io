@@ -1,53 +1,23 @@
 ---
-import Card from "@/components/ui/card.astro";
-import CardHeader from "@/components/ui/card-header.astro";
-import CardContent from "@/components/ui/card-content.astro";
 import Section from "@/components/ui/section.astro";
-import { RESUME_DATA } from "@/data/resume-data";
-
-type Education = (typeof RESUME_DATA)["education"][number];
+import type { Resume } from "@/data/resume-data";
 
 interface Props {
-  education: readonly Education[];
+  education: Resume["education"];
 }
 
 const { education } = Astro.props;
 ---
 
-<Section>
-  <h2 class="text-2xl text-blue-900 font-bold" id="education-section">
-    Education
+<Section className="print:break-inside-avoid">
+  <h2 class="text-xl text-blue-900 font-bold">
+    Education and languages
   </h2>
-  <div class="space-y-4" role="feed" aria-labelledby="education-section">
-    {
-      education.map((item) => (
-        <article class="print:break-inside-avoid" role="article">
-          <Card>
-            <CardHeader>
-              <div class="flex items-center justify-between gap-x-2 text-base print:text-sm">
-                <h3
-                  class="font-semibold leading-none"
-                  id={`education-${item.school.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  {item.school}
-                </h3>
-                <div
-                  class="text-sm tabular-nums text-gray-500 print:text-xs"
-                  aria-label={`Period: ${item.start} to ${item.end}`}
-                >
-                  {item.start} - {item.end}
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent
-              className="mt-2 print:text-xs print:leading-[18px]"
-              aria-labelledby={`education-${item.school.toLowerCase().replace(/\s+/g, "-")}`}
-            >
-              {item.degree}
-            </CardContent>
-          </Card>
-        </article>
-      ))
-    }
+  <div>
+    <div class="flex flex-wrap justify-between gap-x-4 items-baseline">
+      <h3 class="font-semibold">{education.school} <span class="font-normal">· {education.degree}</span></h3>
+      <span class="text-sm text-slate-600 tabular-nums print:text-[9.5pt]">{education.period}</span>
+    </div>
+    <p>{education.coursework} <span class="text-slate-500">·</span> {education.languages}</p>
   </div>
 </Section>

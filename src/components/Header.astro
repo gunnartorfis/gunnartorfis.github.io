@@ -1,154 +1,69 @@
 ---
 import Avatar from "@/components/ui/avatar.astro";
 import AvatarImage from "@/components/ui/avatar-image.astro";
-import GlobeIcon from "@/components/icons/GlobeIcon.astro";
 import MailIcon from "@/components/icons/MailIcon.astro";
 import PhoneIcon from "@/components/icons/PhoneIcon.astro";
 import GitHubIcon from "@/components/icons/GitHubIcon.astro";
 import LinkedInIcon from "@/components/icons/LinkedInIcon.astro";
 import XIcon from "@/components/icons/XIcon.astro";
-import { RESUME_DATA } from "@/data/resume-data";
+import { contact } from "@/data/resume-data";
 import profileImage from "../images/gt-profile.webp";
 
-// Since Astro doesn't support dynamic components like React,
-// we'll handle this in the template
+interface Props {
+  about: string;
+}
+
+const { about } = Astro.props;
+const website = new URL("/", Astro.site);
+const phone = "tel:" + contact.tel.replaceAll(" ", "");
+const email = "mailto:" + contact.email;
+const links = [
+  { name: "Email", url: email, icon: MailIcon },
+  { name: "Phone", url: phone, icon: PhoneIcon },
+  { name: "LinkedIn", url: contact.linkedIn, icon: LinkedInIcon },
+  { name: "GitHub", url: contact.github, icon: GitHubIcon },
+  { name: "X", url: contact.x, icon: XIcon },
+];
 ---
 
-<header
-  class="flex flex-col-reverse gap-y-4 lg:flex-row lg:justify-between print:flex-row print:justify-between print:gap-x-4"
->
-  <div class="flex-1 space-y-1.5 print:min-w-0">
-    <h1 class="text-2xl font-bold" id="resume-name">
-      {RESUME_DATA.name}
-    </h1>
-    <p
-      class="max-w-md font-mono text-sm text-pretty print:text-xs print:leading-[18px]"
-      aria-labelledby="resume-name"
-    >
-      {RESUME_DATA.about}
-    </p>
-
-    <p
-      class="text-foreground max-w-md items-center font-mono text-xs text-pretty"
-    >
+<header>
+  <div class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 print:gap-y-1">
+    <div class="space-y-1.5">
+      <h1 class="text-balance text-3xl font-bold tracking-tight sm:text-4xl print:text-[22pt]">
+        {contact.name}
+      </h1>
+      <p class="text-blue-900 text-pretty print:text-[11pt]">{about}</p>
       <a
-        class="inline-flex gap-x-1.5 align-baseline leading-none hover:underline"
-        href={RESUME_DATA.locationLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Location: ${RESUME_DATA.location}`}
+        class="text-sm text-slate-600 hover:underline print:text-[10pt]"
+        href={contact.locationLink}
       >
-        <GlobeIcon class="size-3" aria-hidden="true" />
-        {RESUME_DATA.location}
+        Kópavogur, Iceland
       </a>
-    </p>
+    </div>
+    <Avatar className="size-20 self-start sm:row-span-2 sm:size-32 print:row-span-2 print:size-[26mm]">
+      <AvatarImage src={profileImage} alt="" />
+    </Avatar>
 
-    <ul
-      class="flex gap-x-4 pt-1 font-mono text-sm print:hidden"
-      aria-label="Contact links"
-    >
-      {
-        RESUME_DATA.contact.email && (
-          <li>
-            <a
-              href={`mailto:${RESUME_DATA.contact.email}`}
-              aria-label="Email"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center size-12 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              <MailIcon class="size-5" aria-hidden="true" />
-            </a>
-          </li>
-        )
-      }
-      {
-        RESUME_DATA.contact.tel && (
-          <li>
-            <a
-              href={`tel:${RESUME_DATA.contact.tel}`}
-              aria-label="Phone"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center size-12 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              <PhoneIcon class="size-5" aria-hidden="true" />
-            </a>
-          </li>
-        )
-      }
-      {
-        RESUME_DATA.contact.social.map((social) => (
-          <li>
-            <a
-              href={social.url}
-              aria-label={social.name}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center size-12 rounded-md border border-input bg-background hover:bg-accent hover:text-accent-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              {social.icon === "GitHub" && (
-                <GitHubIcon class="size-5" aria-hidden="true" />
-              )}
-              {social.icon === "LinkedIn" && (
-                <LinkedInIcon class="size-5" aria-hidden="true" />
-              )}
-              {social.icon === "X" && (
-                <XIcon class="size-5" aria-hidden="true" />
-              )}
-            </a>
-          </li>
-        ))
-      }
+    <ul class="col-span-full flex gap-x-3 sm:col-span-1 print:hidden" aria-label="Contact">
+      {links.map(({ name, url, icon: Icon }) => (
+        <li>
+          <a
+            href={url}
+            aria-label={name}
+            title={name}
+            class="inline-flex size-11 items-center justify-center rounded-lg border border-slate-200 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-slate-800"
+          >
+            <Icon class="size-5" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
     </ul>
 
-    <div
-      class="hidden gap-x-2 font-mono text-sm print:flex print:flex-wrap print:gap-x-1 print:text-[11px] print:leading-[18px]"
-      aria-label="Print contact information"
-    >
-      {
-        RESUME_DATA.personalWebsiteUrl && (
-          <>
-            <a
-              class="hover:text-foreground/70 underline"
-              href={RESUME_DATA.personalWebsiteUrl}
-            >
-              {new URL(RESUME_DATA.personalWebsiteUrl).hostname} (this CV)
-            </a>
-            <span aria-hidden="true">/</span>
-          </>
-        )
-      }
-      {
-        RESUME_DATA.contact.email && (
-          <>
-            <a
-              class="hover:text-foreground/70 underline"
-              href={`mailto:${RESUME_DATA.contact.email}`}
-            >
-              {RESUME_DATA.contact.email}
-            </a>
-            <span aria-hidden="true">/</span>
-          </>
-        )
-      }
-      {
-        RESUME_DATA.contact.tel && (
-          <a
-            class="hover:text-foreground/70 underline"
-            href={`tel:${RESUME_DATA.contact.tel}`}
-          >
-            {RESUME_DATA.contact.tel}
-          </a>
-        )
-      }
-    </div>
+    <address class="hidden print:flex print:flex-wrap print:gap-x-4 print:text-[10pt] not-italic underline underline-offset-2">
+      <a href={email}>{contact.email}</a>
+      <a href={phone}>{contact.tel}</a>
+      <a href={contact.linkedIn}>LinkedIn</a>
+      <a href={website.href}>{website.hostname}</a>
+    </address>
   </div>
-
-  <Avatar className="size-28" aria-hidden="true">
-    <AvatarImage
-      src={profileImage}
-      alt={`${RESUME_DATA.name}'s profile picture`}
-    />
-  </Avatar>
 </header>

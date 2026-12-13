@@ -1,20 +1,9 @@
 ---
-import { RESUME_DATA } from "@/data/resume-data";
-import Section from "@/components/ui/section.astro";
-
 interface Props {
-  summary: typeof RESUME_DATA.summary;
-  className?: string;
+  summary: string;
 }
 
-const { summary, className } = Astro.props;
+const { summary } = Astro.props;
 ---
 
-<Section className={className}>
-  <h2 class="text-2xl text-blue-900 font-bold" id="about-section">About</h2>
-  <div
-    class="text-pretty font-mono text-sm leading-6 print:text-xs print:leading-[18px]"
-    aria-labelledby="about-section"
-    set:html={summary}
-  />
-</Section>
+<p class="text-pretty">{summary}</p>

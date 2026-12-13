@@ -1,87 +1,51 @@
 ---
-import Badge from "@/components/ui/badge.astro";
-import Card from "@/components/ui/card.astro";
-import CardHeader from "@/components/ui/card-header.astro";
-import CardContent from "@/components/ui/card-content.astro";
 import Section from "@/components/ui/section.astro";
-import { RESUME_DATA } from "@/data/resume-data";
-import { cn } from "@/lib/utils";
-
-type WorkExperience = (typeof RESUME_DATA)["work"][number];
+import type { Resume } from "@/data/resume-data";
 
 interface Props {
-  work: (typeof RESUME_DATA)["work"];
+  work: Resume["work"];
+  earlierWork: Resume["earlierWork"];
 }
 
-const { work } = Astro.props;
+const { work, earlierWork } = Astro.props;
 ---
 
 <Section>
-  <h2 class="text-2xl text-blue-900 font-bold" id="work-experience">
-    Work Experience
+  <h2 class="text-xl text-blue-900 font-bold" id="work-experience">
+    Experience
   </h2>
-  <div
-    class="space-y-4 print:space-y-5"
-    role="feed"
-    aria-labelledby="work-experience"
-  >
-    {
-      work.map((item) => (
-        <article class="print:break-inside-auto" role="article">
-          <Card className="py-1 print:py-0">
-            <CardHeader className="print:space-y-1 print:break-inside-avoid print:break-after-avoid">
-              <h3 class="text-xl font-semibold leading-none print:text-base print:leading-5">
-                <a
-                  class="hover:underline"
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${item.company} company website`}
-                >
-                  {item.company}
-                </a>
-              </h3>
-
-              <h4 class="mb-0 font-mono text-sm font-semibold print:text-xs print:leading-[18px]">
-                {item.title}
-              </h4>
-
-              <div
-                class="text-sm tabular-nums text-gray-500 print:text-xs print:leading-[18px]"
-                aria-label={`Employment period: ${item.start} to ${item.end ?? "Present"}`}
-              >
-                {item.start} - {item.end ?? "Present"}
+  {
+    work.map((item) => (
+      <article class="space-y-2 print:space-y-1 print:break-inside-avoid">
+        <div class="flex flex-wrap justify-between gap-x-4 items-baseline">
+          <h3 class="text-lg font-semibold print:text-base">
+            <a class="hover:underline" href={item.link}>{item.company}</a>
+            <span class="font-normal text-sm print:text-[10.5pt]"> · {item.title}</span>
+          </h3>
+          {item.period && (
+            <p class="text-sm text-slate-600 tabular-nums print:text-[9.5pt]">{item.period}</p>
+          )}
+        </div>
+        {item.roles && (
+          <dl class="space-y-1 text-sm print:space-y-0 print:text-[10.5pt]">
+            {item.roles.map((role) => (
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <dt class="font-medium">{role.title}</dt>
+                <dd class="text-slate-600 tabular-nums print:text-[9.5pt]">{role.period}</dd>
               </div>
-            </CardHeader>
-
-            <CardContent>
-              {item.badges.length > 0 && (
-                <ul
-                  class={cn(
-                    "flex flex-wrap gap-1 list-none p-0 mt-2"
-                  )}
-                  aria-label="Technologies used"
-                >
-                  {item.badges.map((badge) => (
-                    <li>
-                      <Badge
-                        variant="secondary"
-                        className="align-middle text-xs print:px-1 print:py-0.5 print:text-[10px] print:leading-tight"
-                      >
-                        {badge}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <div
-                class="mt-4 print:mt-2 print:text-xs print:leading-[18px] text-pretty leading-6"
-                set:html={item.description}
-              />
-            </CardContent>
-          </Card>
-        </article>
-      ))
-    }
+            ))}
+          </dl>
+        )}
+        <ul class="list-disc pl-5 space-y-2 marker:text-blue-900 print:space-y-0.5">
+          {item.highlights.map((highlight) => <li>{highlight}</li>)}
+        </ul>
+      </article>
+    ))
+  }
+  <div class="print:hidden space-y-2">
+    <h3 class="font-semibold text-lg">Earlier roles</h3>
+    {earlierWork.map((item) => (
+      <p><a class="hover:underline" href={item.link}>{item.company}</a> · {item.title} ({item.period})</p>
+    ))}
   </div>
 </Section>

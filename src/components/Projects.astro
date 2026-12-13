@@ -6,17 +6,17 @@ import CardTitle from "@/components/ui/card-title.astro";
 import CardDescription from "@/components/ui/card-description.astro";
 import CardContent from "@/components/ui/card-content.astro";
 import Section from "@/components/ui/section.astro";
-import { RESUME_DATA } from "@/data/resume-data";
+import type { Resume } from "@/data/resume-data";
 
 interface Props {
-  projects: (typeof RESUME_DATA)["projects"];
+  projects: Resume["projects"];
 }
 
 const { projects } = Astro.props;
 ---
 
 <Section className="scroll-mb-16">
-  <h2 class="text-2xl text-blue-900 font-bold" id="side-projects">
+  <h2 class="text-xl text-blue-900 font-bold" id="side-projects">
     Open source
   </h2>
   <div
@@ -31,38 +31,17 @@ const { projects } = Astro.props;
             <CardHeader>
               <div class="space-y-1">
                 <CardTitle className="text-base">
-                  {project.link ? (
-                    <>
-                      <a
-                        href={project.link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 hover:underline"
-                        aria-label={`${project.title} project (opens in new tab)`}
-                      >
-                        {project.title}
-                        <span
-                          class="size-1 rounded-full bg-green-500"
-                          aria-label="Active project indicator"
-                        />
-                      </a>
-                      <div
-                        class="hidden font-mono text-xs underline print:visible"
-                        aria-hidden="true"
-                      >
-                        {project.link.href
-                          .replace("https://", "")
-                          .replace("www.", "")
-                          .replace("/", "")}
-                      </div>
-                    </>
-                  ) : (
-                    <span>{project.title}</span>
-                  )}
+                  <a
+                    href={project.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:underline"
+                  >
+                    {project.title}
+                  </a>
                 </CardTitle>
                 <CardDescription
-                  className="text-pretty font-mono text-xs leading-5 print:leading-[18px]"
-                  aria-label="Project description"
+                  className="text-pretty text-sm leading-5 print:leading-[18px]"
                 >
                   {project.description}
                 </CardDescription>

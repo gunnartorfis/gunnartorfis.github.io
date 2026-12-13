@@ -3,19 +3,17 @@ import Card from "@/components/ui/card.astro";
 import CardHeader from "@/components/ui/card-header.astro";
 import CardContent from "@/components/ui/card-content.astro";
 import Section from "@/components/ui/section.astro";
-import { RESUME_DATA } from "@/data/resume-data";
-
-type Testimonial = (typeof RESUME_DATA)["testimonials"][number];
+import type { Resume } from "@/data/resume-data";
 
 interface Props {
-  testimonials: (typeof RESUME_DATA)["testimonials"];
+  testimonials: Resume["testimonials"];
 }
 
 const { testimonials } = Astro.props;
 ---
 
 <Section>
-  <h2 class="text-2xl text-blue-900 font-bold" id="testimonials">
+  <h2 class="text-xl text-blue-900 font-bold" id="testimonials">
     Testimonials
   </h2>
   <div
@@ -27,8 +25,8 @@ const { testimonials } = Astro.props;
       testimonials.map((item) => (
         <article class="print:break-inside-avoid" role="article">
           <Card className="py-1 print:py-0">
-            <CardContent className="pt-4">
-              <blockquote class="relative">
+            <CardContent className="font-sans">
+              <blockquote lang="en" class="relative">
                 <svg
                   class="absolute -top-2 -left-2 h-8 w-8 text-gray-200 print:left-0 print:h-6 print:w-6"
                   fill="currentColor"
@@ -56,7 +54,7 @@ const { testimonials } = Astro.props;
                         target="_blank"
                         rel="noopener noreferrer"
                         class="text-sm text-gray-600 hover:text-blue-900 hover:underline print:text-xs"
-                        aria-label={`${item.source} website`}
+                        lang="en"
                       >
                         {item.source}
                       </a>
